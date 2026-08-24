@@ -1,0 +1,125 @@
+{
+  "environment": "PRODUCTION",
+  "environment_code": "PROD",
+  "description": "Production Environment Configuration for SFS Migration",
+  "migration_approach": "Java/DFC Application with Maven",
+  "documentum": {
+    "type": "documentum_native_objects",
+    "repository": "EDMS",
+    "docbroker": {
+      "primary_host": "WSMUMECMCONT1",
+      "primary_port": 1489,
+      "secondary_host": "WSMUMECMCONT2",
+      "secondary_port": 1489
+    },
+    "user": "dm_bof_registry",
+    "password": "dm_bof_registry",
+    "timeout": 30000,
+    "description": "Documentum native object export via EDMS repository using DFC"
+  },
+  "build_configuration": {
+    "build_tool": "Maven",
+    "pom_file": "D:\\NB Digidak Migration\\SFS\\pom.xml",
+    "java_version": "11",
+    "main_class": "com.nabard.sfs.migration.SFSExportOperation",
+    "source_directory": "D:\\NB Digidak Migration\\SFS\\src\\main\\java\\com\\nabard\\sfs\\migration\\",
+    "classes": [
+      "SFSExportOperation.java",
+      "DocumentumSessionManager.java"
+    ],
+    "dependencies": [
+      "dfc.jar (from Shared folder)",
+      "commons-lang-2.6.jar",
+      "log4j-core-2.13.3.jar",
+      "log4j-api-2.13.3.jar"
+    ]
+  },
+  "execution": {
+    "compile_and_run": "D:\\NB Digidak Migration\\SFS\\Export\\compile-and-run-export.bat",
+    "run_only": "D:\\NB Digidak Migration\\SFS\\Export\\run-export.bat",
+    "working_directory": "D:\\NB Digidak Migration\\SFS",
+    "requires_maven": true,
+    "requires_java": "JDK 11 or higher"
+  },
+  "export": {
+    "enabled": true,
+    "source_folder_path": "/SFS Digitization",
+    "export_location": "D:\\NB Digidak Migration\\SFS\\data",
+    "export_format": "csv",
+    "folder_export": {
+      "enabled": true,
+      "object_type": "edmapp_sfs_folder",
+      "output_file": "SFS_Folders_Export.csv",
+      "attributes": [
+        "r_object_id",
+        "object_name",
+        "r_object_type",
+        "owner_name",
+        "user_name",
+        "uin",
+        "ho_ro",
+        "department",
+        "ro_name",
+        "from_digitization"
+      ],
+      "description": "Export of folder hierarchy using Java/DFC"
+    },
+    "document_export": {
+      "enabled": true,
+      "object_type": "edmapp_sfs_document",
+      "output_file": "SFS_Documents_Export.csv",
+      "attributes": [
+        "r_object_id",
+        "object_name",
+        "r_object_type",
+        "owner_name",
+        "user_name",
+        "uin",
+        "ho_ro",
+        "department",
+        "ro_name",
+        "from_digitization",
+        "total_pages"
+      ],
+      "description": "Export of documents with metadata using Java/DFC"
+    },
+    "include_metadata": true,
+    "thread_count": 10,
+    "timeout_hours": 24
+  },
+  "import": {
+    "enabled": false,
+    "description": "Import is disabled for Production environment"
+  },
+  "logging": {
+    "export_log": "D:\\NB Digidak Migration\\SFS\\logs\\sfs_export.log",
+    "import_log": "D:\\NB Digidak Migration\\SFS\\logs\\sfs_import.log",
+    "general_log": "D:\\NB Digidak Migration\\SFS\\logs\\sfs-migration.log",
+    "log_level": "INFO",
+    "log_configuration": "D:\\NB Digidak Migration\\SFS\\src\\main\\resources\\log4j2.xml",
+    "date_format": "yyyy-MM-dd HH:mm:ss"
+  },
+  "metadata": {
+    "export_enabled": true,
+    "export_location": "D:\\NB Digidak Migration\\SFS\\data",
+    "export_format": "csv",
+    "folder_metadata_export": {
+      "enabled": true,
+      "output_file": "SFS_Folders_Export.csv",
+      "description": "Folder metadata for recreating hierarchy"
+    },
+    "document_metadata_export": {
+      "enabled": true,
+      "output_file": "SFS_Documents_Export.csv",
+      "description": "Document metadata including attributes and relationships"
+    }
+  },
+  "requirements": [
+    "Java 11 or higher (JDK, not just JRE)",
+    "Maven 3.6 or higher",
+    "DFC library in ../Shared/ folder",
+    "Documentum Client Tools installed",
+    "Shared folder with required JAR files available at ../Shared/"
+  ],
+  "status": "READY FOR COMPILATION AND EXECUTION"
+}

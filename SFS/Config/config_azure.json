@@ -1,0 +1,60 @@
+{
+  "environment": "AZURE",
+  "environment_code": "AZURE",
+  "description": "Azure Environment Configuration for SFS Migration",
+  "database": {
+    "host": "azure-server-address.database.windows.net",
+    "port": 1433,
+    "database": "edmapp_database",
+    "user": "sa",
+    "password": "azure_password_here",
+    "timeout": 30000,
+    "encrypt": true,
+    "trustServerCertificate": false
+  },
+  "export": {
+    "enabled": false,
+    "description": "Export is disabled for Azure environment"
+  },
+  "import": {
+    "enabled": true,
+    "source_location": "D:/NB Digidak Migration/SFS/SFS_Export",
+    "target_folder_path": "/SFS Digitization",
+    "folder_import": {
+      "enabled": true,
+      "source_file": "SFS_Export_Folders.csv",
+      "create_missing_folders": true,
+      "update_existing": false,
+      "description": "Import folder hierarchy"
+    },
+    "document_import": {
+      "enabled": true,
+      "source_file": "SFS_Export_Documents.csv",
+      "create_missing_documents": true,
+      "update_existing": false,
+      "description": "Import documents with metadata"
+    },
+    "batch_size": 500
+  },
+  "logging": {
+    "export_log": "D:/NB Digidak Migration/SFS/logs/SFS_Export_Log.txt",
+    "import_log": "D:/NB Digidak Migration/SFS/logs/SFS_Import_Log.txt",
+    "log_level": "INFO",
+    "date_format": "yyyy-MM-dd HH:mm:ss"
+  },
+  "metadata": {
+    "import_enabled": true,
+    "import_location": "D:/NB Digidak Migration/SFS/SFS_Metadata_Export",
+    "import_format": "json",
+    "folder_metadata_import": {
+      "enabled": true,
+      "source_file": "SFS_Folder_Metadata.json",
+      "description": "Import folder metadata"
+    },
+    "document_metadata_import": {
+      "enabled": true,
+      "source_file": "SFS_Document_Metadata.json",
+      "description": "Import document metadata with attributes"
+    }
+  }
+}

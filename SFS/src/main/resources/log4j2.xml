@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn">
+    <Properties>
+        <Property name="LOG_DIR">logs</Property>
+        <Property name="LOG_FILE">sfs-migration.log</Property>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+        </Console>
+
+        <!-- File Appender for Export Log -->
+        <File name="ExportFile" fileName="${LOG_DIR}/sfs_export.log" append="true">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+        </File>
+
+        <!-- File Appender for General Log -->
+        <File name="GeneralFile" fileName="${LOG_DIR}/${LOG_FILE}" append="true">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+        </File>
+
+        <!-- Rolling File Appender -->
+        <RollingFile name="RollingFile" fileName="${LOG_DIR}/${LOG_FILE}" filePattern="${LOG_DIR}/${LOG_FILE}.%d{yyyy-MM-dd}.gz">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true" />
+                <SizeBasedTriggeringPolicy size="100 MB" />
+            </Policies>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Loggers for SFS Classes -->
+        <Logger name="com.nabard.sfs.migration" level="INFO" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="ExportFile" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+
+        <!-- Root Logger -->
+        <Root level="INFO">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="GeneralFile" />
+        </Root>
+    </Loggers>
+</Configuration>

@@ -1,0 +1,307 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║            SFS MIGRATION - JAVA/DFC APPROACH - START HERE FIRST             ║
+║                                                                             ║
+║  This project has been completely set up with Java/DFC approach (same as   ║
+║  Digidak migration). No DQL command-line tool is needed.                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📖 DOCUMENTATION READING ORDER:
+════════════════════════════════════════════════════════════════════════════════
+
+1️⃣  READ THIS FIRST (You are here!)
+    This file explains what to do
+
+2️⃣  QUICK START GUIDE
+    📄 Documentation/00_START_HERE.md
+    ➜ Prerequisites, how to run, expected outputs
+    ➜ Reading time: 10 minutes
+    ➜ Action: Verify Java and Maven, run export
+
+3️⃣  SETUP SUMMARY (Complete Overview)
+    📄 SETUP_SUMMARY.md
+    ➜ What changed, complete file structure, implementation summary
+    ➜ Reading time: 15 minutes
+    ➜ Purpose: Understand the complete setup
+
+4️⃣  TECHNICAL GUIDE (For Developers)
+    📄 Documentation/JAVA_APPROACH_GUIDE.md
+    ➜ Architecture, code details, DQL queries, threading model
+    ➜ Reading time: 30 minutes
+    ➜ Purpose: Deep understanding of the implementation
+
+5️⃣  TROUBLESHOOTING (If Something Goes Wrong)
+    📄 Documentation/TROUBLESHOOTING.md
+    ➜ Common errors and solutions, verification steps
+    ➜ Reading time: As needed
+    ➜ Purpose: Solve problems when they occur
+
+6️⃣  PROJECT STRUCTURE (Understanding Folders)
+    📄 Documentation/PROJECT_STRUCTURE.md
+    ➜ Directory layout, file descriptions, build process
+    ➜ Reading time: 15 minutes
+    ➜ Purpose: Understand folder organization
+
+
+🚀 QUICKEST PATH TO EXPORT (5 Minutes):
+════════════════════════════════════════════════════════════════════════════════
+
+Step 1: Verify Prerequisites
+  • Open Command Prompt
+  • Check Java: java -version          (need Java 11 or higher)
+  • Check Maven: mvn -version          (need Maven 3.6 or higher)
+  • Check Shared: dir D:\NB Digidak Migration\Shared\
+                  (should see dfc.jar, commons-lang, log4j files)
+
+Step 2: Run Export
+  • Open Command Prompt
+  • cd D:\NB Digidak Migration\SFS\Export
+  • compile-and-run-digitization-files.bat
+  • Wait for completion message
+
+Step 3: Verify Output
+  • dir D:\NB Digidak Migration\SFS\data\
+    (should see SFS_Folders_Export.csv and SFS_Documents_Export.csv)
+  • type D:\NB Digidak Migration\SFS\logs\sfs_export.log
+    (should show "Export Completed Successfully")
+
+That's it! Your export is complete. ✅
+
+
+⚠️  IF YOU DON'T HAVE JAVA OR MAVEN:
+════════════════════════════════════════════════════════════════════════════════
+
+1. Install Java 11 or higher
+   Download: https://www.oracle.com/java/technologies/javase-jdk11-downloads.html
+   Or: https://www.microsoft.com/openjdk
+   Install and add to PATH
+
+2. Install Maven 3.6 or higher
+   Download: https://maven.apache.org/download.cgi
+   Extract and add bin folder to PATH
+
+3. Restart Command Prompt (important!)
+   Verify: java -version and mvn -version
+
+Then proceed with "QUICKEST PATH TO EXPORT" above.
+
+
+📁 PROJECT STRUCTURE:
+════════════════════════════════════════════════════════════════════════════════
+
+D:\NB Digidak Migration\SFS\
+  pom.xml                           Maven build configuration
+  SETUP_SUMMARY.md                  Complete setup overview (READ THIS)
+  START_HERE_FIRST.txt              This file
+
+  src/
+    main/java/com/nabard/sfs/migration/
+      SFSExportOperation.java       Main export class (350 lines)
+      DocumentumSessionManager.java Session management (110 lines)
+    main/resources/
+      application.properties         Configuration
+      log4j2.xml                    Logging setup
+
+  Export/
+    compile-and-run-digitization-files.bat    BUILD + EXECUTE (RECOMMENDED)
+
+  Config/
+    config_prod.json                Production environment config
+    config_uat.json                 UAT environment config (future)
+    config_azure.json               Azure environment config (future)
+
+  Documentation/
+    00_START_HERE.md                Quick start guide (READ FIRST!)
+    JAVA_APPROACH_GUIDE.md          Technical deep dive
+    TROUBLESHOOTING.md              Common issues and solutions
+    PROJECT_STRUCTURE.md            Directory organization
+
+  data/                             Export output (created after run)
+    SFS_Folders_Export.csv
+    SFS_Documents_Export.csv
+
+  logs/                             Logs (created after run)
+    sfs_export.log
+    sfs-migration.log
+
+
+🎯 WHAT THIS PROJECT DOES:
+════════════════════════════════════════════════════════════════════════════════
+
+EXPORTS from Production (EDMS):
+  ✓ SFS Folders metadata          → SFS_Folders_Export.csv
+  ✓ SFS Documents metadata         → SFS_Documents_Export.csv
+  ✓ Detailed export logs           → logs/sfs_export.log
+
+FEATURES:
+  ✓ Multi-threaded processing      (10 threads by default)
+  ✓ Professional error handling    (per-row error tracking)
+  ✓ Comprehensive logging          (log4j2 with rotation)
+  ✓ CSV escaping and formatting   (proper CSV generation)
+  ✓ Configuration management       (application.properties)
+  ✓ Session pooling               (efficient connection handling)
+
+
+✨ KEY ADVANTAGES:
+════════════════════════════════════════════════════════════════════════════════
+
+✓ Same approach as Digidak migration (consistent with existing setup)
+✓ No DQL command-line tool installation needed
+✓ Uses proven Documentum DFC library
+✓ Multi-threaded for better performance
+✓ Comprehensive error handling and recovery
+✓ Professional logging with log4j2
+✓ Full programmatic control and extensibility
+✓ Enterprise-grade implementation
+
+
+❓ COMMON QUESTIONS:
+════════════════════════════════════════════════════════════════════════════════
+
+Q: Do I need to install DQL command-line tool?
+A: No! This Java/DFC approach doesn't need DQL tool. Just Java and Maven.
+
+Q: Is this the same as Digidak migration?
+A: Yes! Same Java/DFC approach, same architecture, same technology stack.
+
+Q: What if I get an error?
+A: Check Documentation/TROUBLESHOOTING.md for common issues and solutions.
+
+Q: Can I modify the export?
+A: Yes! Edit SFSExportOperation.java to change queries, attributes, etc.
+
+Q: What are the prerequisites?
+A: Java 11+, Maven 3.6+, Shared folder with DFC libraries.
+
+Q: How long does export take?
+A: Depends on data volume. Typical exports complete within a few minutes.
+
+Q: Where are the exported files?
+A: D:\NB Digidak Migration\SFS\data\ folder (CSV files)
+
+Q: How do I see what happened?
+A: Check logs/sfs_export.log for detailed information
+
+
+📊 WHAT GETS EXPORTED:
+════════════════════════════════════════════════════════════════════════════════
+
+SFS_Folders_Export.csv (Folder Metadata):
+  Column               | Description
+  r_object_id          | Documentum object ID
+  object_name          | Folder name
+  r_object_type        | Object type
+  owner_name           | Folder owner
+  user_name            | Current user
+  uin                  | User ID number
+  ho_ro                | Headquarters/Regional Office
+  department           | Department
+  ro_name              | Regional Office name
+  from_digitization    | Digitization source indicator
+  export_status        | Success/Failed status
+  error_message        | Error details
+
+SFS_Documents_Export.csv (Document Metadata):
+  Same as above, plus:
+  total_pages          | Number of pages
+
+
+🔐 CONFIGURATION:
+════════════════════════════════════════════════════════════════════════════════
+
+Connection Details (src/main/resources/application.properties):
+  Repository:     EDMS
+  User:           dm_bof_registry
+  Password:       dm_bof_registry
+  Docbrokers:     WSMUMECMCONT1:1489, WSMUMECMCONT2:1489
+
+Export Settings:
+  Source Folder:  /SFS Digitization
+  Output:         data/ (relative to execution directory)
+  Threads:        10 (configurable)
+  Timeout:        24 hours (configurable)
+
+Logging:
+  File:           logs/sfs_export.log
+  Level:          INFO (configurable)
+  Rotation:       Daily + 100MB size
+
+
+📝 NEXT STEPS:
+════════════════════════════════════════════════════════════════════════════════
+
+IMMEDIATE (Now):
+  1. ✓ Read this file (START_HERE_FIRST.txt)
+  2. ✓ Read Documentation/00_START_HERE.md
+  3. ✓ Verify Java and Maven installed
+  4. ✓ Run: cd Export && compile-and-run-export.bat
+
+AFTER EXPORT SUCCEEDS:
+  1. ✓ Verify CSV files created in data/ folder
+  2. ✓ Review logs in logs/ folder
+  3. ✓ Confirm export success
+  4. ➜ Proceed with Steps 2-4 (import operations)
+     (Awaiting your requirements)
+
+FOR MORE INFORMATION:
+  • Architecture details → JAVA_APPROACH_GUIDE.md
+  • Common issues → TROUBLESHOOTING.md
+  • File organization → PROJECT_STRUCTURE.md
+  • Complete overview → SETUP_SUMMARY.md
+
+
+🎓 RECOMMENDED READING SEQUENCE:
+════════════════════════════════════════════════════════════════════════════════
+
+Time Available | Read This | Time
+─────────────────────────────────────────────────────────────────────────────
+5 minutes      | This file + 00_START_HERE.md (Quick Start)     | ~10 min
+20 minutes     | + SETUP_SUMMARY.md                             | ~20 min
+1 hour         | + JAVA_APPROACH_GUIDE.md (Technical)           | ~1 hour
+As needed      | TROUBLESHOOTING.md (When issues occur)        | Variable
+
+
+✅ QUALITY CHECKLIST BEFORE RUNNING:
+════════════════════════════════════════════════════════════════════════════════
+
+Prerequisites:
+  [ ] Java 11 or higher installed (java -version)
+  [ ] Maven 3.6 or higher installed (mvn -version)
+  [ ] Shared folder exists (dir D:\NB Digidak Migration\Shared\)
+  [ ] dfc.jar present in Shared folder
+  [ ] Documentum EDMS repository accessible
+  [ ] dm_bof_registry credentials valid
+  [ ] /SFS Digitization folder exists in EDMS
+
+Project Structure:
+  [ ] pom.xml exists
+  [ ] src/main/java/ files exist
+  [ ] src/main/resources/ files exist
+  [ ] Export/*.bat files exist
+  [ ] Documentation/ files exist
+
+Permissions:
+  [ ] Can read D:\NB Digidak Migration\Shared\*.jar
+  [ ] Can write to D:\NB Digidak Migration\SFS\
+  [ ] Can execute batch files
+  [ ] Can connect to Documentum docbrokers
+
+
+🚀 YOU ARE READY TO GO!
+════════════════════════════════════════════════════════════════════════════════
+
+1. Read: Documentation/00_START_HERE.md (5 minutes)
+2. Verify: Prerequisites (Java, Maven, Shared folder)
+3. Run: cd Export && compile-and-run-export.bat
+4. Wait for: "Export Completed Successfully" message
+5. Verify: CSV files in data/ folder
+
+
+Questions? Check TROUBLESHOOTING.md or JAVA_APPROACH_GUIDE.md for details.
+
+Good luck! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+Last Updated: 2026-08-20
+Status: ✅ READY FOR BUILD AND EXECUTION
+════════════════════════════════════════════════════════════════════════════════
