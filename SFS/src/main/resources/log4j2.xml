@@ -22,12 +22,12 @@
             <PatternLayout pattern="${LOG_PATTERN}" />
         </File>
 
-        <!-- File Appender for General Log -->
-        <File name="GeneralFile" fileName="${LOG_DIR}/${LOG_FILE}" append="true">
+        <!-- File Appender for Import Folders & Documents Log -->
+        <File name="ImportFile" fileName="${LOG_DIR}/sfs_import_folder_documents.log" append="true">
             <PatternLayout pattern="${LOG_PATTERN}" />
         </File>
 
-        <!-- Rolling File Appender -->
+        <!-- Rolling File Appender (Main Migration Log) -->
         <RollingFile name="RollingFile" fileName="${LOG_DIR}/${LOG_FILE}" filePattern="${LOG_DIR}/${LOG_FILE}.%d{yyyy-MM-dd}.gz">
             <PatternLayout pattern="${LOG_PATTERN}" />
             <Policies>
@@ -43,13 +43,14 @@
             <AppenderRef ref="Console" />
             <AppenderRef ref="ExportFile" />
             <AppenderRef ref="MetadataFile" />
+            <AppenderRef ref="ImportFile" />
             <AppenderRef ref="RollingFile" />
         </Logger>
 
         <!-- Root Logger -->
         <Root level="INFO">
             <AppenderRef ref="Console" />
-            <AppenderRef ref="GeneralFile" />
+            <AppenderRef ref="RollingFile" />
         </Root>
     </Loggers>
 </Configuration>
