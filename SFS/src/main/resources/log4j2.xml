@@ -17,6 +17,11 @@
             <PatternLayout pattern="${LOG_PATTERN}" />
         </File>
 
+        <!-- File Appender for Metadata Export Log -->
+        <File name="MetadataFile" fileName="${LOG_DIR}/sfs_metadata_export.log" append="true">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+        </File>
+
         <!-- File Appender for General Log -->
         <File name="GeneralFile" fileName="${LOG_DIR}/${LOG_FILE}" append="true">
             <PatternLayout pattern="${LOG_PATTERN}" />
@@ -37,6 +42,7 @@
         <Logger name="com.nabard.sfs.migration" level="INFO" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="ExportFile" />
+            <AppenderRef ref="MetadataFile" />
             <AppenderRef ref="RollingFile" />
         </Logger>
 

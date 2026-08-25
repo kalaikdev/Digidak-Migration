@@ -319,6 +319,101 @@ public class SFSExportOperation {
     }
 
     /**
+     * Extracts SFS Metadata to CSV file.
+     *
+     * @param session Documentum session
+     * @param outputFilePath Output directory path
+     * @param threadCount Number of threads for parallel processing
+     * @param timeoutHours Timeout in hours
+     */
+    public void extractSFSMetadataCSV(IDfSession session, String outputFilePath,
+            int threadCount, int timeoutHours) {
+
+        // DQL Query for SFS Metadata from edmapp_sfs_metadata table
+        String dql = "SELECT r_object_id, object_name, r_object_type, uin, document_category, " +
+                "document_type, department_name, start_page, end_page, serial_number, " +
+                "source_object_id, task_completed, ho_ro, ro_name FROM edmapp_sfs_metadata";
+
+        logger.info("========== Exporting SFS METADATA ==========");
+        exportMetadataToCSV(session, outputFilePath, dql, threadCount, timeoutHours, "SFS_Metadata_Export.csv");
+    }
+
+    /**
+     * Internal method to export metadata to CSV file.
+     */
+    private void exportMetadataToCSV(IDfSession session, String outputBasePath, String dql,
+            int threadCount, int timeoutHours, String csvFileName) {
+
+        logger.info("Executing Query: " + dql);
+
+        File baseDir = new File(outputBasePath);
+        if (!baseDir.exists()) {
+            baseDir.mkdirs();
+        }
+        String outputFilePath = new File(baseDir, csvFileName).getAbsolutePath();
+
+        IDfCollection collection = null;
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputFilePath), StandardCharsets.UTF_8))) {
+
+            IDfQuery query = new DfQuery();
+            query.setDQL(dql);
+            collection = query.execute(session, IDfQuery.DF_READ_QUERY);
+
+            String[] headers = {
+                    "r_object_id", "object_name", "r_object_type", "uin", "document_category",
+                    "document_type", "department_name", "start_page", "end_page", "serial_number",
+                    "source_object_id", "task_completed", "ho_ro", "ro_name"
+            };
+
+            // Write Headers
+            List<String> outputHeaders = new ArrayList<>(Arrays.asList(headers));
+            outputHeaders.add("export_status");
+            outputHeaders.add("error_message");
+            writeLine(writer, outputHeaders.toArray(new String[0]));
+
+            int count = 0;
+            logger.info("Starting metadata export to " + csvFileName + "...");
+
+            while (collection.next()) {
+                final List<String> row = new ArrayList<>();
+
+                for (String header : headers) {
+                    String val = "";
+                    if (collection.hasAttr(header)) {
+                        val = collection.getString(header);
+                    }
+                    row.add(val);
+                }
+
+                String exportStatus = "Success";
+                String exportError = "";
+
+                row.add(exportStatus);
+                row.add(exportError);
+
+                synchronized (writer) {
+                    writeLine(writer, row.toArray(new String[0]));
+                }
+
+                count++;
+            }
+
+            logger.info("Exported " + count + " metadata rows to " + outputFilePath);
+
+        } catch (DfException | IOException e) {
+            logger.error("Error in exportMetadataToCSV", e);
+        } finally {
+            if (collection != null) {
+                try {
+                    collection.close();
+                } catch (DfException e) {
+                    logger.error("Error closing collection: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    /**
      * Main entry point for SFS Export Operation.
      */
     public static void main(String[] args) {
@@ -366,7 +461,7 @@ public class SFSExportOperation {
 
             logger.info(
                     "====================================================================================================");
-            logger.info("Starting SFS Export Operation");
+            logger.info("Starting SFS Export Operation (Step 1: Folders, Documents, Content)");
             logger.info("Repository: " + repoName);
             logger.info("User: " + userName);
             logger.info("Export Path: " + exportPath);
@@ -398,10 +493,9 @@ public class SFSExportOperation {
             // Run Export
             SFSExportOperation exporter = new SFSExportOperation();
 
-            // Export SFS Folders
+            // Step 1: Export SFS Folders and Documents
+            logger.info("\n========== STEP 1: EXPORTING FOLDERS AND DOCUMENTS ==========");
             exporter.extractSFSFoldersCSV(session, exportPath, repoName, threadCount, timeoutHours);
-
-            // Export SFS Documents
             exporter.extractSFSDocumentsCSV(session, exportPath, repoName, threadCount, timeoutHours);
 
             // Release Session
