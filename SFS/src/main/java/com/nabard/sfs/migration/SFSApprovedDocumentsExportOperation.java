@@ -128,7 +128,7 @@ public class SFSApprovedDocumentsExportOperation {
             csvWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(csvFile), StandardCharsets.UTF_8));
 
             // Write CSV header
-            String header = "r_object_id,object_name,r_object_type,user_name,uin,ho_ro,department,ro_name," +
+            String header = "r_object_id,i_folder_id,object_name,r_object_type,user_name,uin,ho_ro,department,ro_name," +
                     "from_digitization,subject,document_type,document_category,document_serial_number,page_start," +
                     "page_end,total_pages,is_approved,approved_by,approved_on,approver_comments,requested_by," +
                     "requestor_comments,download_status,error_message";
@@ -136,7 +136,7 @@ public class SFSApprovedDocumentsExportOperation {
             csvWriter.newLine();
 
             // DQL Query: Export approved documents with approval workflow attributes
-            String dqlQuery = "SELECT r_object_id,object_name,r_object_type,user_name,uin,ho_ro,department,ro_name," +
+            String dqlQuery = "SELECT r_object_id,i_folder_id,object_name,r_object_type,user_name,uin,ho_ro,department,ro_name," +
                     "from_digitization,subject,document_type,document_category,document_serial_number,page_start," +
                     "page_end,total_pages,is_approved,approved_by,approved_on,approver_comments,requested_by," +
                     "requestor_comments FROM edmapp_sfs_document WHERE FOLDER('/SFS',DESCEND) AND is_approved = true " +
@@ -162,6 +162,7 @@ public class SFSApprovedDocumentsExportOperation {
                 try {
                     // Extract document attributes from collection
                     String rObjectId = collection.getString("r_object_id");
+                    String iFolderId = collection.getString("i_folder_id");
                     String objectName = collection.getString("object_name");
                     String rObjectType = collection.getString("r_object_type");
                     String userName = collection.getString("user_name");
@@ -248,6 +249,7 @@ public class SFSApprovedDocumentsExportOperation {
 
                     // Write CSV row
                     String csvLine = escapeCsvField(rObjectId) + "," +
+                            escapeCsvField(iFolderId) + "," +
                             escapeCsvField(objectName) + "," +
                             escapeCsvField(rObjectType) + "," +
                             escapeCsvField(userName) + "," +

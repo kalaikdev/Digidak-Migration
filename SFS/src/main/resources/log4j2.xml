@@ -32,6 +32,11 @@
             <PatternLayout pattern="${LOG_PATTERN}" />
         </File>
 
+        <!-- File Appender for SFS Cabinet Approved Documents Import Log -->
+        <File name="ApprovedDocumentsImportFile" fileName="${LOG_DIR}/sfs_import_sfs_cabinet.log" append="true">
+            <PatternLayout pattern="${LOG_PATTERN}" />
+        </File>
+
         <!-- Rolling File Appender (Main Migration Log) -->
         <RollingFile name="RollingFile" fileName="${LOG_DIR}/${LOG_FILE}" filePattern="${LOG_DIR}/${LOG_FILE}.%d{yyyy-MM-dd}.gz">
             <PatternLayout pattern="${LOG_PATTERN}" />
@@ -50,6 +55,7 @@
             <AppenderRef ref="MetadataFile" />
             <AppenderRef ref="ImportFile" />
             <AppenderRef ref="ApprovedDocumentsFile" />
+            <AppenderRef ref="ApprovedDocumentsImportFile" />
             <AppenderRef ref="RollingFile" />
         </Logger>
 
